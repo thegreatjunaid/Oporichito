@@ -1,0 +1,12 @@
+# One word or phrase per line. Lines starting with # are ignored.
+# Plain English words match whole words only. Bangla and mixed words match anywhere.
+# Reload happens on server start. Add Bangla and "Banglish" words that your moderators see.
+fuck
+shit
+bitch
+cunt
+nigger
+faggot
+slut
+whore
+nudes

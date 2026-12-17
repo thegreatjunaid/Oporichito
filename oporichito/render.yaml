@@ -1,0 +1,22 @@
+# Render Blueprint for the FREE plan (demo or small soft launch only).
+services:
+  - type: web
+    name: oporichito
+    runtime: node
+    plan: free
+    buildCommand: npm ci --omit=dev
+    startCommand: node server.js
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0            # required on Render (the app defaults to 127.0.0.1 in production)
+      - key: HASH_SALT
+        generateValue: true
+      - key: MAX_ONLINE
+        value: "300"              # protects the small free instance (a guess, test it)
+      - key: MAX_CONN_PER_IP      # Render hides the real visitor IP from the app, so per-IP limits are off
+        value: "100000"
+      - key: CONN_RATE_PER_MIN
+        value: "100000"

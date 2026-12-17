@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>অপরিচিত – talk to one random stranger</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <main id="home" class="home">
+    <h1>একজন অচেনা মানুষের সঙ্গে কথা বলুন</h1>
+    <p class="lede" lang="en">Talk to one random stranger. Text only, no signup. Type in Bangla or English.</p>
+
+    <div class="pair" aria-hidden="true">
+      <span class="b">হ্যালো, কেমন আছেন?</span>
+      <span class="b me">Hi! Just fine.</span>
+    </div>
+
+    <label class="agree" lang="en">
+      <input type="checkbox" id="agree">
+      <span>I am 18 or older and I accept the <a href="/terms" target="_blank" rel="noopener">Terms</a> and <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a>.</span>
+    </label>
+    <button id="start" class="btn" type="button" disabled>Start chatting</button>
+
+    <ul class="rules" lang="en">
+      <li>Never share your name, phone number, address or student ID.</li>
+      <li>Links and phone numbers are hidden automatically.</li>
+      <li>Be kind. You can report anyone, and repeated reports lead to a ban.</li>
+    </ul>
+    <p class="legal" lang="en"><a href="/terms">Terms</a> · <a href="/privacy">Privacy</a></p>
+  </main>
+
+  <section id="chat" class="chat" hidden aria-label="Chat">
+    <header class="bar">
+      <div>
+        <strong class="brand">অপরিচিত</strong>
+        <div id="status" class="status" role="status" aria-live="polite">Connecting…</div>
+      </div>
+      <div class="actions">
+        <button id="report" class="btn ghost" type="button" disabled>Report</button>
+        <button id="next" class="btn" type="button">Next</button>
+      </div>
+    </header>
+
+    <div id="log" class="log" aria-live="polite"></div>
+    <div id="typing" class="typing" hidden>Stranger is typing…</div>
+
+    <div class="composer" id="composer">
+      <label class="sr" for="input">Message</label>
+      <textarea id="input" rows="1" maxlength="500" placeholder="Type a message…" disabled></textarea>
+      <button id="mic" class="btn ghost icon" type="button" aria-label="Record a voice message" title="Voice message" disabled>
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-6a3.5 3.5 0 0 0-7 0v6A3.5 3.5 0 0 0 12 15Zm6-3.5a1 1 0 1 0-2 0 4 4 0 0 1-8 0 1 1 0 1 0-2 0 6 6 0 0 0 5 5.92V20H9.5a1 1 0 1 0 0 2h5a1 1 0 1 0 0-2H13v-2.58A6 6 0 0 0 18 11.5Z"/></svg>
+      </button>
+      <button id="send" class="btn" type="button" disabled>Send</button>
+    </div>
+    <div class="composer recording" id="recBar" hidden>
+      <span class="rec-dot" aria-hidden="true"></span>
+      <span id="recTime" class="rec-time" role="timer">0:00</span>
+      <span class="rec-hint">Recording…</span>
+      <button id="recCancel" class="btn ghost" type="button">Cancel</button>
+      <button id="recSend" class="btn" type="button">Send</button>
+    </div>
+    <div class="foot"><span id="online"></span></div>
+  </section>
+
+  <div id="picker" class="picker" role="menu" aria-label="React to message" hidden></div>
+
+  <dialog id="reportDlg" class="dlg">
+    <form method="dialog">
+      <h2>Report this stranger</h2>
+      <p class="dlg-note">The chat will close. Moderators may review the last few messages.</p>
+      <label><input type="radio" name="reason" value="harassment" checked> Abuse or harassment</label>
+      <label><input type="radio" name="reason" value="sexual"> Sexual content</label>
+      <label><input type="radio" name="reason" value="minor"> Seems to be under 18</label>
+      <label><input type="radio" name="reason" value="scam"> Scam or asking for money</label>
+      <label><input type="radio" name="reason" value="spam"> Spam</label>
+      <label><input type="radio" name="reason" value="other"> Something else</label>
+      <div class="dlg-actions">
+        <button class="btn ghost" value="cancel" formnovalidate>Cancel</button>
+        <button class="btn danger" value="ok">Report and close chat</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

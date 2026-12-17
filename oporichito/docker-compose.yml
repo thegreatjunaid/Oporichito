@@ -1,0 +1,11 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "127.0.0.1:3000:3000"   # only nginx on the same machine can reach it
+    volumes:
+      - ./data:/app/data        # bans, reports and badwords.txt survive restarts
+    ulimits:
+      nofile: { soft: 65535, hard: 65535 }
